@@ -1,39 +1,39 @@
-# 宇树 Dex5s 转笔策略能适应多大的变化？
+# How far does the Unitree Dex5s pen-spinning policy generalize?
 
-[English](README.en.md) · [消融报告](reports/Dex5s-ABC.pdf) · [泛化报告](reports/Dex5s-OOD.pdf) · [示例视频](reports/Dex5s-clip002.mp4) · [实验数据与复现包](https://github.com/icarus-3/dex5s-pen-spin-study/releases/tag/v1.0.0)
+**English** · [简体中文](README.zh-CN.md) · [Ablation report](reports/Dex5s-ABC.pdf) · [Generalization report](reports/Dex5s-OOD.pdf) · [Video](reports/Dex5s-clip002.mp4) · [Data and code](https://github.com/icarus-3/dex5s-pen-spin-study/releases/tag/v1.0.0)
 
-本研究在仿真中测试[宇树公开的 Dex5s 转笔策略](https://github.com/unitreerobotics/unitree_dex5s_pen_spin/tree/0f39c6abad551d3d796b335b89b9449cfda1da9d)。全程冻结权重，使用 10 段已知动作。**实时反馈能让策略适应更重的笔，但观测严重滞后时，固定回放反而更可靠。**
+We evaluated [Unitree’s published policy](https://github.com/unitreerobotics/unitree_dex5s_pen_spin/tree/0f39c6abad551d3d796b335b89b9449cfda1da9d) in simulation on ten known motions with frozen weights. **Live feedback helped with heavier pens. With a long visual delay, fixed replay was more reliable.**
 
-## 三种控制方式
+## Paired controls
 
-同一行各组使用配对的初态与外部条件，保留底层关节伺服。A 只跟踪参考轨迹。B 叠加每段动作预录的一条成功残差序列。C 根据实时观测生成残差。表中为整段动作完成率。
+Each row matches initial conditions and external inputs across controllers. All retain joint servos. A tracks the reference alone. B adds one successful prerecorded residual sequence per motion. C generates residuals from current observations. The outcome is completion of the entire motion.
 
-| 实验条件 | 每组次数 | A 零残差 | B 固定回放 | C 实时策略 |
+| Condition | Trials per arm | A · Zero residual | B · Fixed replay | C · Live policy |
 |---|---:|---:|---:|---:|
-| 第一轮 · 随机化物理参数，无额外扰动 | 7,680 | 0% | 29.0% | 94.6% |
-| 第一轮 · 随机化物理参数，开启训练扰动 | 7,680 | 0% | 20.2% | 87.2% |
-| 第二轮 · 标准笔 35 g | 1,280 | 0% | 65.7% | 98.0% |
-| 第二轮 · 重笔 150 g | 1,280 | 0% | 0% | 87.9% |
-| 第二轮 · 重笔 350 g | 1,280 | 0% | 0% | 4.5% |
+| I · Randomized physics, no extra disturbance | 7,680 | 0% | 29.0% | 94.6% |
+| I · Randomized physics, training disturbances | 7,680 | 0% | 20.2% | 87.2% |
+| II · Standard pen, 35 g | 1,280 | 0% | 65.7% | 98.0% |
+| II · Heavy pen, 150 g | 1,280 | 0% | 0% | 87.9% |
+| II · Heavy pen, 350 g | 1,280 | 0% | 0% | 4.5% |
 
-第一轮主实验共 46,080 次。第二轮共 296 个设置、407,680 个首回合，包含额外对照。两轮的录制库和测试背景不同，只在同一行内比较控制方式。[第一轮统计](results/main_full.csv) · [质量确认](results/confirm_curves.csv) · [配对差值](results/confirm_pairs.csv)
+Phase I had 46,080 main trials. Phase II covered 296 settings and 407,680 first episodes including additional controls. The recording banks and background conditions differ between phases. Compare controllers within rows. [Phase I](results/main_full.csv) · [Mass sweep](results/confirm_curves.csv) · [Paired estimates](results/confirm_pairs.csv)
 
-![冻结策略在不同笔质量下的完成率](reports/mass.png)
+![Completion by pen mass](reports/mass.png)
 
-## 三个值得复核的发现
+## Three checks on the interpretation
 
-- **固定回放还有提升空间。** 在独立的 35 g 复核中，单条回放完成 409/640，多条成功残差取逐帧均值后为 491/640，实时策略为 628/640。[复核表](results/strict_rates.csv)
-- **受扰后接管有实际收益。** 施加峰值为笔重力 12 倍的脉冲，受力首步结束后才切换到实时控制。在 611 个可比较环境中，49 个仅接管成功，3 个仅继续回放成功。扣除无外力差异后，净增 7.53 个百分点，校正区间为 4.91 至 10.31 个百分点。[配对实验](results/prefix_effects.csv)
-- **闭环也会失效。** 固定视觉延迟达到 1 秒时，C 只完成 122/640，B 完成 427/640。持续延迟与偶发丢帧需分开解释。[延迟实验](results/delay_pair.csv)
+- **Replay quality matters.** In an independent 35 g check, a single recording completed 409/640 trials. Averaging successful residuals frame by frame raised this to 491/640. The live policy completed 628/640. [Reset check](results/strict_rates.csv)
+- **Feedback helped after a disturbance.** With a pulse peaking at 12 times the pen’s weight, control switched only after the first affected step. Of 611 eligible pairs, 49 succeeded only with live takeover and 3 only with continued replay. The sham-adjusted gain was 7.53 percentage points (adjusted interval 4.91–10.31). [Paired intervention](results/prefix_effects.csv)
+- **Delayed feedback can hurt.** With a fixed one-second visual delay, C completed 122/640 trials and B completed 427/640. Occasional frame drops are a different intervention. [Delay results](results/delay_pair.csv)
 
-公开配置的质量范围为 20–75 g。这里的分布外表现只针对指定物理量、背景和评分标准。数据支持已知动作上的固定补偿与闭环纠偏。尚未验证独立新花式或真实硬件上的泛化。离线特征读出也无法证明策略显式估计质量。
+The published mass range is 20–75 g. Physical generalization depends on the tested variable, background and scoring rule. The results support fixed compensation and online correction for known motions. Transfer to independent new tricks and physical hardware remains untested. Offline feature probes cannot establish explicit mass estimation.
 
-## 查看和复现
+## Explore and reproduce
 
-下载后用桌面浏览器离线打开 [A/B/C 回放](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-replay.html)、[九轴曲线](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-OOD-curves.html) 或 [三维案例](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-OOD-cases.html)。
+Download the [A/B/C replay](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-replay.html), [interactive curves](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-OOD-curves.html) or [3D cases](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-OOD-cases.html) and open locally in a desktop browser. Reports and interactive exhibits are in Chinese.
 
-- 课堂展示可直接查看上方报告，或运行 `python3 scripts/check_results.py` 核对表中数字，无需 GPU。
-- 快速复算请下载 [轻量包](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-OOD-analysis.zip)（约 119 MiB）。[双语复现步骤](REPRODUCE.md) 包含完整数据下载、校验和解压方法。
-- [第一轮源码](source/phase1/abc) · [第二轮源码](source/phase2/gen) · [数据字典](source/phase2/DATA.md) · [版本记录](results/pinned.json) · [上游 BSD 许可](UNITREE-LICENSE.txt)
+- Run `python3 scripts/check_results.py` to check the summary numbers without a GPU.
+- Download the [compact package](https://github.com/icarus-3/dex5s-pen-spin-study/releases/download/v1.0.0/Dex5s-OOD-analysis.zip) (119 MiB) for offline reanalysis. See the [reproduction guide](REPRODUCE.md) for full data, checksums and extraction.
+- [Phase I code](source/phase1/abc) · [Phase II code](source/phase2/gen) · [Data dictionary](source/phase2/DATA.md) · [Pinned versions](results/pinned.json) · [Upstream BSD license](UNITREE-LICENSE.txt)
 
-本仓库为独立复现实验，与宇树官方发布分开维护。
+This is an independent evaluation of Unitree’s release.

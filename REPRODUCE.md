@@ -1,6 +1,6 @@
 # 复现指南 / Reproduction guide
 
-[Release v1.0.0](https://github.com/icarus-3/dex5s-pen-spin-study/releases/tag/v1.0.0) · [SHA-256](SHA256SUMS) · [中文](README.md) · [English](README.en.md)
+[Release v1.0.0](https://github.com/icarus-3/dex5s-pen-spin-study/releases/tag/v1.0.0) · [SHA-256](SHA256SUMS) · [English](README.md) · [简体中文](README.zh-CN.md)
 
 仓库中的 `source/` 便于审阅。完整实验需要配套数据，请在解压后的目录中执行实验脚本。只核对首页数据时，在仓库根目录运行 `python3 scripts/check_results.py` 即可。
 
