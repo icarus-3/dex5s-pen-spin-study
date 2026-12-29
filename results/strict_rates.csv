@@ -1,0 +1,11 @@
+﻿job,seed,mass,arm,n,success,hold_fail,position,angle,drop,same_as_A
+strict20771_base,20771,35,A,640,0,460,467,109,64,True
+strict20771_base,20771,35,B,640,409,0,87,158,3,True
+strict20771_base,20771,35,C,640,628,0,5,7,0,True
+strict20771_base,20771,35,M,640,491,0,67,85,4,True
+strict20771_base,20771,35,R,640,422,1,84,133,7,False
+strict20771_mass150,20771,150,A,640,0,476,492,85,63,True
+strict20771_mass150,20771,150,B,640,0,15,276,352,21,True
+strict20771_mass150,20771,150,C,640,570,0,25,47,0,True
+strict20771_mass150,20771,150,M,640,0,6,263,366,22,True
+strict20771_mass150,20771,150,R,640,0,16,253,370,30,False

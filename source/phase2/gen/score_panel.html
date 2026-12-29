@@ -1,0 +1,19 @@
+<details class="frame" id="scoreLab">
+<summary>改变评分容差 <span class="caption">同一条轨迹，换一个精度要求</span></summary>
+<p class="caption">使用独立质量确认的两个种子、十段动作。只有下列五档保存了全体逐帧误差，每档每组 1,280 次。这里总是汇总十段，不受主图的动作选择影响。</p>
+<div class="controls">
+<label class="selectbox">中心误差<select id="tolD"></select></label>
+<label class="selectbox">笔轴误差<select id="tolA"></select></label>
+<label class="selectbox">连续超限<select id="tolN"></select></label>
+</div>
+<div class="controls" id="presets"><button type="button" id="tolOfficial">官方门槛</button><button type="button" id="tolModerate">40 mm · 45°</button><button type="button" id="tolFine">25 mm · 30°</button><button type="button" id="tolLong">25 mm · 30° 连续 5 步</button></div>
+<div class="row" id="tolHeader">
+<div class="legend"><span class="C">● C 在线</span><span class="B">◆ B 回放</span><span class="A">A 全部失败</span></div>
+<span class="caption">浅色为官方完成率</span>
+</div>
+<div id="tolMarks"><span>质量</span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span>通过数</span></div>
+<div id="tolChart" role="group" aria-label="替换容差后的通过数"></div>
+<p id="tolSummary" aria-live="polite"></p>
+<p class="caption">原规则判定的失败全部保留。默认任一项越界一步就计入新增失败，可在 25 mm、30° 下改为连续多步才判失败。连续段内超限原因可以变化，每步 20 ms。半精度记录刚好压线时，显示肯定通过至可能通过的计数范围，深色条取下界。这个范围只表示记录精度。改变门槛后没有重新运行或调整策略。</p>
+<div class="row"><span class="caption">数值均来自原有物理轨迹</span><button type="button" id="tolDownload">导出所有门槛 CSV</button></div>
+</details>

@@ -1,0 +1,23 @@
+<details id="pairLab" class="frame">
+<summary>逐世界查看成败 <span class="caption" id="labIcon">同一动作与初态的各档对照</span></summary>
+<div class="controls">
+<label class="selectbox">样本<select id="labMode" aria-label="世界对照批次"></select></label>
+<label class="selectbox">种子<select id="labSeed" aria-label="世界种子"></select></label>
+<label class="selectbox">动作<select id="labClip" aria-label="单个动作"></select></label>
+<label class="selectbox" id="labArmBox">配对<select id="labArm"><option value="CB">C 和 B</option><option value="BA">B 和 A</option><option value="CA">C 和 A</option></select></label>
+</div>
+<p id="labIntro" class="caption"></p>
+<div class="row" id="labTop">
+<div class="legend" id="labKey"></div>
+<span class="caption" id="labDirection"></span>
+</div>
+<canvas id="labChart" tabindex="0" role="img" aria-label="逐试次的成功配对。左右键选世界，上下键选档位。"></canvas>
+<div id="labPick">
+<label class="selectbox">档位<select id="labDose"></select></label>
+<label class="selectbox">行号<select id="labRow"></select></label>
+<span id="labStatus" aria-live="polite"></span>
+</div>
+<div id="labCallout"></div>
+<div class="row" id="labEnd"><div id="labTip" class="caption"></div>
+<button type="button" id="labDownload">导出该动作的逐世界 CSV</button></div>
+</details>
