@@ -1,0 +1,23 @@
+{
+  "unitree": "0f39c6abad551d3d796b335b89b9449cfda1da9d",
+  "isaaclab": "e4df255fc38a2d1faf995774cfc4efbdf3b7936e",
+  "newton": "71eeba16a717d4dcf0b9dd7056a7b6f863054dc3",
+  "checkpoint": "018508c1e7550b2ea663d0223692846260d2e5d2d5c5b5cb4c9301dc51c2bf2b",
+  "step": 16000,
+  "embedded_fields": 10,
+  "recipe_fields": 96,
+  "motions": [
+    "clip_001.npz",
+    "clip_002.npz",
+    "clip_004.npz",
+    "clip_005.npz",
+    "clip_006.npz",
+    "clip_007.npz",
+    "clip_008.npz",
+    "clip_009.npz",
+    "clip_010.npz",
+    "clip_011.npz"
+  ],
+  "solver_path": "mujoco_warp/_src/collision_core.py",
+  "solver_sha256": "55bfdc244254624d61c228d70d4fd4dc0d2d6af60af40c6e8ed16e47315e2ea6"
+}

@@ -1,0 +1,15 @@
+{
+  "finished": 296,
+  "expected": 296,
+  "arms": 732,
+  "first_episodes": 407680,
+  "unique_world_index": 11040,
+  "decision_ticks": 168242561,
+  "unstable": 0,
+  "overflow": 0,
+  "gpu_counts": {
+    "NVIDIA GeForce RTX 4070 Ti SUPER": 176320,
+    "NVIDIA GeForce RTX 5090": 231360
+  },
+  "full": true
+}
